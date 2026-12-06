@@ -1,10 +1,10 @@
-/* MAT English-Version Exam Simulator — Core Application Logic */
+/* MAT English-Version Exam Simulator — Core Application Logic (Full, Subject & Chapter Modes) */
 (() => {
   'use strict';
 
   const APP_CONFIG = {
     dataBaseUrl: './data', // Works locally and on GitHub Pages automatically
-    githubRepo: 'mahathirhossainoffice/for-dola',        // e.g. 'username/mat-exam' — populated in Step 4
+    githubRepo: 'mahathirhossainoffice/for-dola',
   };
 
   // Locked Personal Candidate Constants (1st-Timer, SSC 5.00, HSC 4.67)
@@ -15,8 +15,8 @@
     hscMarks: 116.75,
     baseGpaScore: 191.75,
     penalty: 0.0,
-    passMark: 40.0,
-    durationMs: 60 * 60 * 1000, // 60:00 minutes
+    passRatio: 0.4,       // 40% pass mark (40.00 / 100)
+    secondsPerQuestion: 36, // Official DGME MAT pace: 60 mins / 100 Qs = 36s per Q
   };
 
   const SUBJECT_QUOTAS = {
@@ -54,6 +54,12 @@
       english: [],
       gk: [],
     },
+    selectedMode: 'full', // 'full' | 'subject' | 'chapter'
+    subjectModeSubject: 'biology',
+    subjectModeCount: 50,
+    chapterModeSubject: 'biology',
+    chapterModeSelected: new Set(),
+    chapterModeCount: '25',
     activeExam: null,
     timerInterval: null,
     omrFilter: 'all',
@@ -109,7 +115,7 @@
         tx.onerror = () => reject(tx.error);
       });
     } catch {
-      // Non-fatal fallback: keep working in memory
+      // Non-fatal fallback
     }
   }
 
@@ -128,7 +134,7 @@
     try {
       localStorage.setItem(STORAGE_KEYS.seenIds, JSON.stringify(Array.from(setObj)));
     } catch {
-      // Ignore storage quota issues
+      // Ignore quota errors
     }
   }
 
@@ -149,7 +155,7 @@
         localStorage.removeItem(STORAGE_KEYS.activeExam);
       }
     } catch {
-      // Ignore storage quota issues
+      // Ignore quota errors
     }
   }
 
@@ -165,9 +171,9 @@
 
   function saveHistory(arr) {
     try {
-      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(arr.slice(0, 30)));
+      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(arr.slice(0, 40)));
     } catch {
-      // Ignore storage quota issues
+      // Ignore quota errors
     }
   }
 
@@ -206,6 +212,13 @@
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   }
 
+  function formatMinutesShort(qCount) {
+    const totalSec = qCount * CANDIDATE.secondsPerQuestion;
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return secs === 0 ? `${mins} Mins` : `${mins}m ${secs}s`;
+  }
+
   function formatDateShort(isoStr) {
     if (!isoStr) return '—';
     const d = new Date(isoStr);
@@ -228,6 +241,20 @@
       document.getElementById(id).hidden = id !== viewId;
     });
     window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function getChaptersForSubject(subjectKey) {
+    const deck = state.bank[subjectKey] || [];
+    const seenIds = getSeenIds();
+    const map = new Map();
+    for (const q of deck) {
+      const chap = (q.chapter || 'General').trim();
+      if (!map.has(chap)) map.set(chap, { name: chap, total: 0, unseen: 0 });
+      const entry = map.get(chap);
+      entry.total += 1;
+      if (!seenIds.has(q.id)) entry.unseen += 1;
+    }
+    return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
   }
 
   /* ===================== QUESTION BANK SYNC ===================== */
@@ -305,9 +332,125 @@
     }
   }
 
-  /* ===================== LOBBY RENDERING ===================== */
-  function isBankReady() {
+  /* ===================== LOBBY & MODE SELECTOR RENDERING ===================== */
+  function isFullBankReady() {
     return SUBJECT_KEYS.every((key) => (state.bank[key] || []).length >= SUBJECT_QUOTAS[key]);
+  }
+
+  function renderSubjectModeSelect() {
+    const sel = document.getElementById('subj-exam-select');
+    const seenIds = getSeenIds();
+    sel.innerHTML = SUBJECT_KEYS.map((key) => {
+      const deck = state.bank[key] || [];
+      const unseen = deck.filter((q) => !seenIds.has(q.id)).length;
+      const chapCount = new Set(deck.map((q) => (q.chapter || 'General').trim())).size;
+      return `<option value="${key}">${escapeHtml(SUBJECT_LABELS[key])} (${deck.length} MCQs · ${unseen} unseen · ${chapCount} ch.)</option>`;
+    }).join('');
+    sel.value = state.subjectModeSubject;
+    document.getElementById('subj-exam-count').value = String(state.subjectModeCount);
+  }
+
+  function renderChapterChecklist(resetToFirst = false) {
+    const chapters = getChaptersForSubject(state.chapterModeSubject);
+    const validNames = new Set(chapters.map((c) => c.name));
+
+    if (resetToFirst) {
+      state.chapterModeSelected = new Set(chapters.length > 0 ? [chapters[0].name] : []);
+    } else {
+      // Remove stale selections; if none remain and chapters exist, default to first
+      for (const name of Array.from(state.chapterModeSelected)) {
+        if (!validNames.has(name)) state.chapterModeSelected.delete(name);
+      }
+      if (state.chapterModeSelected.size === 0 && chapters.length > 0) {
+        state.chapterModeSelected.add(chapters[0].name);
+      }
+    }
+
+    const listEl = document.getElementById('chap-exam-list');
+    if (chapters.length === 0) {
+      listEl.innerHTML = '<p class="helper-text">No chapters loaded yet.</p>';
+      return;
+    }
+
+    listEl.innerHTML = chapters.map((c) => {
+      const checked = state.chapterModeSelected.has(c.name);
+      return `
+        <label class="chap-check-row">
+          <span class="chap-check-left">
+            <input type="checkbox" class="chap-checkbox" value="${escapeHtml(c.name)}" ${checked ? 'checked' : ''} />
+            <span class="chap-check-name" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}</span>
+          </span>
+          <span class="chap-check-meta">${c.total} MCQs (${c.unseen} unseen)</span>
+        </label>
+      `;
+    }).join('');
+  }
+
+  function getSelectedChapterPool() {
+    const deck = state.bank[state.chapterModeSubject] || [];
+    if (state.chapterModeSelected.size === 0) return [];
+    return deck.filter((q) => state.chapterModeSelected.has((q.chapter || 'General').trim()));
+  }
+
+  function updateModePanelsAndCTA() {
+    const modes = ['full', 'subject', 'chapter'];
+    modes.forEach((m) => {
+      const tab = document.getElementById(`mode-tab-${m}`);
+      const panel = document.getElementById(`panel-mode-${m}`);
+      const active = state.selectedMode === m;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      panel.hidden = !active;
+    });
+
+    const startBtn = document.getElementById('btn-start-exam');
+    const helper = document.getElementById('start-helper-text');
+
+    if (state.selectedMode === 'full') {
+      if (isFullBankReady()) {
+        startBtn.disabled = false;
+        startBtn.textContent = 'Start Full 100-Mark MAT Exam (60 Mins)';
+        helper.textContent = 'Draws 100 randomly mixed unseen-first questions across all 5 subjects & chapters.';
+      } else {
+        startBtn.disabled = true;
+        startBtn.textContent = 'Start Full 100-Mark MAT Exam (60 Mins)';
+        helper.textContent = 'Question bank needs at least 30 Bio, 25 Chem, 20 Phy, 15 Eng, and 10 GK questions.';
+      }
+      return;
+    }
+
+    if (state.selectedMode === 'subject') {
+      const deck = state.bank[state.subjectModeSubject] || [];
+      const actualCount = Math.min(state.subjectModeCount, deck.length);
+      const label = SUBJECT_LABELS[state.subjectModeSubject];
+      if (actualCount > 0) {
+        startBtn.disabled = false;
+        startBtn.textContent = `Start ${label} Exam (${actualCount} MCQs · ${formatMinutesShort(actualCount)})`;
+        helper.textContent = `Balanced across all ${new Set(deck.map((q) => q.chapter)).size} ${label} chapters · Strict Black-Ink OMR Lock.`;
+      } else {
+        startBtn.disabled = true;
+        startBtn.textContent = `Start ${label} Exam`;
+        helper.textContent = 'No questions available for this subject yet.';
+      }
+      return;
+    }
+
+    // Chapter-Wise Mode
+    const pool = getSelectedChapterPool();
+    const selCount = state.chapterModeSelected.size;
+    if (selCount === 0 || pool.length === 0) {
+      startBtn.disabled = true;
+      startBtn.textContent = 'Start Chapter Exam';
+      helper.textContent = 'Select at least one chapter above to begin.';
+      return;
+    }
+
+    const req = state.chapterModeCount === 'all' ? 100 : Number(state.chapterModeCount);
+    const actualCount = Math.min(req, pool.length, 100);
+    const subjLabel = SUBJECT_LABELS[state.chapterModeSubject];
+    startBtn.disabled = false;
+    startBtn.textContent = `Start Chapter Exam (${actualCount} MCQs · ${formatMinutesShort(actualCount)})`;
+    helper.textContent = `${subjLabel} · ${selCount} chapter${selCount > 1 ? 's' : ''} selected (${pool.length} MCQs available) · Strict Black-Ink OMR Lock.`;
   }
 
   function renderLobby() {
@@ -325,6 +468,7 @@
     statsContainer.innerHTML = SUBJECT_KEYS.map((key) => {
       const list = state.bank[key] || [];
       const unseenCount = list.filter((q) => !seenIds.has(q.id)).length;
+      const chapCount = new Set(list.map((q) => (q.chapter || 'General').trim())).size;
       return `
         <div class="subject-stat-tile">
           <h3>${escapeHtml(SUBJECT_LABELS[key])}</h3>
@@ -332,30 +476,26 @@
             <span>Total: <strong>${list.length}</strong></span>
             <span>Unseen: <strong>${unseenCount}</strong></span>
           </div>
-          <div class="stat-quota">Draws ${SUBJECT_QUOTAS[key]} / exam</div>
+          <div class="stat-quota">${chapCount} chapters · ${SUBJECT_QUOTAS[key]}/full exam</div>
         </div>
       `;
     }).join('');
 
-    // Start button state
-    const startBtn = document.getElementById('btn-start-exam');
-    const helper = document.getElementById('start-helper-text');
-    if (isBankReady()) {
-      startBtn.disabled = false;
-      helper.textContent = 'Draws 100 randomly mixed unseen-first questions across all 5 subjects.';
-    } else {
-      startBtn.disabled = true;
-      helper.textContent = 'Question bank needs at least 30 Bio, 25 Chem, 20 Phy, 15 Eng, and 10 GK questions.';
-    }
+    renderSubjectModeSelect();
+    document.getElementById('chap-exam-subject').value = state.chapterModeSubject;
+    document.getElementById('chap-exam-count').value = String(state.chapterModeCount);
+    renderChapterChecklist(false);
+    updateModePanelsAndCTA();
 
     // Resume ongoing exam banner
     const saved = loadActiveExam();
     const resumeBanner = document.getElementById('resume-banner');
-    if (saved && Array.isArray(saved.questions) && saved.questions.length === 100) {
+    if (saved && Array.isArray(saved.questions) && saved.questions.length > 0) {
       const answered = Object.keys(saved.answers || {}).length;
+      const total = saved.questions.length;
       const remMs = Math.max(0, saved.endTimeMs - Date.now());
       document.getElementById('resume-banner-detail').textContent =
-        `${answered}/100 answered · ${formatDuration(remMs)} remaining on the clock.`;
+        `${saved.title || 'MAT Exam'} — ${answered}/${total} answered · ${formatDuration(remMs)} remaining on the clock.`;
       resumeBanner.hidden = false;
     } else {
       resumeBanner.hidden = true;
@@ -367,16 +507,21 @@
     const historyBody = document.getElementById('history-list');
     if (history.length > 0) {
       historySection.hidden = false;
-      historyBody.innerHTML = history.map((h) => `
-        <tr>
-          <td>${escapeHtml(formatDateShort(h.submittedAt))}</td>
-          <td><strong>${h.writtenScore.toFixed(2)}</strong> / 100</td>
-          <td><strong>${h.totalMerit.toFixed(2)}</strong> / 300</td>
-          <td><span class="status-tag ${h.passed ? 'status-correct' : 'status-wrong'}">${h.passed ? 'PASSED' : 'DISQUALIFIED'}</span></td>
-          <td>${h.correct} / ${h.wrong} / ${h.skipped}</td>
-          <td>${escapeHtml(h.timeTaken)}</td>
-        </tr>
-      `).join('');
+      historyBody.innerHTML = history.map((h) => {
+        const maxM = h.maxMarks || 100;
+        const label = h.title || 'Full MAT (100)';
+        return `
+          <tr>
+            <td>${escapeHtml(formatDateShort(h.submittedAt))}</td>
+            <td>${escapeHtml(label)}</td>
+            <td><strong>${h.writtenScore.toFixed(2)}</strong> / ${maxM}</td>
+            <td><strong>${h.totalMerit.toFixed(2)}</strong> / 300</td>
+            <td><span class="status-tag ${h.passed ? 'status-correct' : 'status-wrong'}">${h.passed ? 'PASSED' : 'BELOW 40%'}</span></td>
+            <td>${h.correct} / ${h.wrong} / ${h.skipped}</td>
+            <td>${escapeHtml(h.timeTaken)}</td>
+          </tr>
+        `;
+      }).join('');
     } else {
       historySection.hidden = true;
     }
@@ -410,40 +555,95 @@
     return picked;
   }
 
-  function buildFreshExamQuestions() {
+  function pickUnseenFirstStratified(deck, count) {
     const seenIds = getSeenIds();
-    const selected = [];
+    const unseen = deck.filter((q) => !seenIds.has(q.id));
+    const seen = deck.filter((q) => seenIds.has(q.id));
+    let picked = pickChapterStratified(unseen, count);
+    if (picked.length < count) {
+      picked = picked.concat(pickChapterStratified(seen, count - picked.length));
+    }
+    return shuffleArray(picked);
+  }
 
+  function buildFullExamQuestions() {
+    const selected = [];
     for (const key of SUBJECT_KEYS) {
       const quota = SUBJECT_QUOTAS[key];
       const deck = state.bank[key] || [];
-      const unseen = deck.filter((q) => !seenIds.has(q.id));
-      const seen = deck.filter((q) => seenIds.has(q.id));
-
-      let picked = pickChapterStratified(unseen, quota);
-      if (picked.length < quota) {
-        picked = picked.concat(pickChapterStratified(seen, quota - picked.length));
-      }
-      selected.push(...picked);
+      selected.push(...pickUnseenFirstStratified(deck, quota));
     }
-
-    // Final Fisher-Yates shuffle across all 100 questions (random mix 1–100)
     return shuffleArray(selected);
   }
 
-  function startNewExam() {
-    if (!isBankReady()) {
-      showToast('Question bank is not ready yet.');
-      return;
+  function buildExamConfigFromLobby() {
+    if (state.selectedMode === 'full') {
+      return { mode: 'full' };
     }
-    const questions = buildFreshExamQuestions();
+    if (state.selectedMode === 'subject') {
+      return {
+        mode: 'subject',
+        subject: state.subjectModeSubject,
+        requestedCount: state.subjectModeCount,
+      };
+    }
+    return {
+      mode: 'chapter',
+      subject: state.chapterModeSubject,
+      chapters: Array.from(state.chapterModeSelected),
+      requestedCount: state.chapterModeCount,
+    };
+  }
+
+  function startConfiguredExam(config) {
+    let questions = [];
+    let title = 'MBBS / BDS Admission Test';
+
+    if (config.mode === 'full') {
+      if (!isFullBankReady()) {
+        showToast('Question bank is not ready yet.');
+        return;
+      }
+      questions = buildFullExamQuestions();
+      title = 'Full 100-Mark MAT Exam';
+    } else if (config.mode === 'subject') {
+      const deck = state.bank[config.subject] || [];
+      const count = Math.min(Number(config.requestedCount) || 50, deck.length);
+      if (count <= 0) {
+        showToast('No questions available for this subject.');
+        return;
+      }
+      questions = pickUnseenFirstStratified(deck, count);
+      title = `${SUBJECT_LABELS[config.subject]} Subject Exam (${count} Qs)`;
+    } else if (config.mode === 'chapter') {
+      const deck = state.bank[config.subject] || [];
+      const chapSet = new Set(config.chapters || []);
+      const pool = deck.filter((q) => chapSet.has((q.chapter || 'General').trim()));
+      const req = config.requestedCount === 'all' ? 100 : (Number(config.requestedCount) || 25);
+      const count = Math.min(req, pool.length, 100);
+      if (count <= 0) {
+        showToast('Please select at least one chapter with available questions.');
+        return;
+      }
+      questions = pickUnseenFirstStratified(pool, count);
+      const chapTitle = config.chapters.length === 1
+        ? config.chapters[0]
+        : `${config.chapters.length} Chapters`;
+      title = `${SUBJECT_LABELS[config.subject]} · ${chapTitle} (${count} Qs)`;
+    }
+
+    const durationMs = questions.length * CANDIDATE.secondsPerQuestion * 1000;
     const now = Date.now();
     state.activeExam = {
       examId: `MAT-${now}`,
+      mode: config.mode,
+      title,
+      examConfig: config,
+      durationMs,
       startedAtMs: now,
-      endTimeMs: now + CANDIDATE.durationMs,
+      endTimeMs: now + durationMs,
       questions,
-      answers: {}, // { [questionIndex]: optionIndex (0..3) }
+      answers: {},
     };
     saveActiveExam(state.activeExam);
     enterExamHall();
@@ -451,7 +651,7 @@
 
   function resumeSavedExam() {
     const saved = loadActiveExam();
-    if (!saved) {
+    if (!saved || !Array.isArray(saved.questions) || saved.questions.length === 0) {
       renderLobby();
       return;
     }
@@ -465,8 +665,14 @@
 
   /* ===================== LIVE EXAM HALL & STRICT OMR LOCK ===================== */
   function enterExamHall() {
+    const exam = state.activeExam;
     state.omrFilter = 'all';
     updateOmrFilterButtons();
+
+    document.getElementById('exam-title-main').textContent = exam.title || 'MBBS / BDS Admission Test';
+    document.getElementById('exam-total-count').textContent = String(exam.questions.length);
+    document.getElementById('omr-sidebar-title').textContent = `OMR Sheet (1–${exam.questions.length})`;
+
     showView('view-exam');
     renderExamQuestions();
     renderOmrGrid();
@@ -538,11 +744,9 @@
       return;
     }
 
-    // Lock the answer permanently
     state.activeExam.answers[qIdx] = optIdx;
     saveActiveExam(state.activeExam);
 
-    // Update DOM for this question card only (fast, no full re-render)
     if (card) {
       card.classList.add('is-locked');
       const badge = card.querySelector('.q-lock-badge');
@@ -600,6 +804,10 @@
 
   function startExamTimer() {
     stopExamTimer();
+    const durationMs = state.activeExam.durationMs || (state.activeExam.questions.length * CANDIDATE.secondsPerQuestion * 1000);
+    const warnMs = Math.min(10 * 60 * 1000, durationMs * 0.25);
+    const critMs = Math.min(3 * 60 * 1000, durationMs * 0.1);
+
     const tick = () => {
       if (!state.activeExam) return;
       const remainingMs = Math.max(0, state.activeExam.endTimeMs - Date.now());
@@ -607,8 +815,8 @@
       const boxEl = document.getElementById('timer-box');
 
       timerEl.textContent = formatDuration(remainingMs);
-      boxEl.classList.toggle('timer-warn', remainingMs <= 10 * 60 * 1000 && remainingMs > 3 * 60 * 1000);
-      boxEl.classList.toggle('timer-critical', remainingMs <= 3 * 60 * 1000);
+      boxEl.classList.toggle('timer-warn', remainingMs <= warnMs && remainingMs > critMs);
+      boxEl.classList.toggle('timer-critical', remainingMs <= critMs);
 
       if (remainingMs <= 0) {
         stopExamTimer();
@@ -630,10 +838,11 @@
   /* ===================== FINALIZE & MERIT CALCULATION ===================== */
   function openSubmitModal() {
     if (!state.activeExam) return;
+    const total = state.activeExam.questions.length;
     const answered = Object.keys(state.activeExam.answers).length;
-    const unanswered = state.activeExam.questions.length - answered;
+    const unanswered = total - answered;
     document.getElementById('submit-modal-summary').textContent =
-      `You have answered ${answered} of 100 questions (${unanswered} unanswered). Submit exam now?`;
+      `You have answered ${answered} of ${total} questions (${unanswered} unanswered). Submit exam now?`;
     document.getElementById('modal-submit').hidden = false;
   }
 
@@ -648,7 +857,10 @@
     document.getElementById('omr-sidebar').classList.remove('open');
 
     const exam = state.activeExam;
-    const elapsedMs = Math.min(CANDIDATE.durationMs, Math.max(0, Date.now() - exam.startedAtMs));
+    const mode = exam.mode || 'full';
+    const maxMarks = exam.questions.length;
+    const durationMs = exam.durationMs || (maxMarks * CANDIDATE.secondsPerQuestion * 1000);
+    const elapsedMs = Math.min(durationMs, Math.max(0, Date.now() - exam.startedAtMs));
     const timeTaken = formatDuration(elapsedMs);
 
     let correctCount = 0;
@@ -659,23 +871,33 @@
     for (const key of SUBJECT_KEYS) {
       subjectStats[key] = { total: 0, correct: 0, wrong: 0, skipped: 0, net: 0 };
     }
+    const chapterStats = {};
 
     const reviewItems = exam.questions.map((q, idx) => {
       const userAnswer = exam.answers[idx];
       let status = 'skipped';
       subjectStats[q.subject].total += 1;
 
+      const chapName = (q.chapter || 'General').trim();
+      if (!chapterStats[chapName]) {
+        chapterStats[chapName] = { total: 0, correct: 0, wrong: 0, skipped: 0, net: 0 };
+      }
+      chapterStats[chapName].total += 1;
+
       if (userAnswer === undefined) {
         skippedCount += 1;
         subjectStats[q.subject].skipped += 1;
+        chapterStats[chapName].skipped += 1;
       } else if (userAnswer === q.answer) {
         status = 'correct';
         correctCount += 1;
         subjectStats[q.subject].correct += 1;
+        chapterStats[chapName].correct += 1;
       } else {
         status = 'wrong';
         wrongCount += 1;
         subjectStats[q.subject].wrong += 1;
+        chapterStats[chapName].wrong += 1;
       }
 
       return {
@@ -690,14 +912,20 @@
       const s = subjectStats[key];
       s.net = Number((s.correct * 1.0 - s.wrong * 0.25).toFixed(2));
     }
+    for (const c of Object.values(chapterStats)) {
+      c.net = Number((c.correct * 1.0 - c.wrong * 0.25).toFixed(2));
+    }
 
     const writtenScore = Number((correctCount * 1.0 - wrongCount * 0.25).toFixed(2));
-    const passed = writtenScore >= CANDIDATE.passMark;
-    const totalMerit = Number((CANDIDATE.baseGpaScore + writtenScore - CANDIDATE.penalty).toFixed(2));
+    const passMark = Number((maxMarks * CANDIDATE.passRatio).toFixed(2));
+    const passed = writtenScore >= passMark;
+    const scaledWritten100 = maxMarks > 0 ? Number(((writtenScore / maxMarks) * 100).toFixed(2)) : 0;
+    const meritWritten = mode === 'full' ? writtenScore : scaledWritten100;
+    const totalMerit = Number((CANDIDATE.baseGpaScore + meritWritten - CANDIDATE.penalty).toFixed(2));
     const attempted = correctCount + wrongCount;
     const accuracyPct = attempted > 0 ? Math.round((correctCount / attempted) * 100) : 0;
 
-    // Mark all 100 questions as seen for unseen-first future exams
+    // Mark all faced questions as seen for unseen-first future exams
     const seenIds = getSeenIds();
     exam.questions.forEach((q) => seenIds.add(q.id));
     saveSeenIds(seenIds);
@@ -706,6 +934,9 @@
     const history = loadHistory();
     history.unshift({
       examId: exam.examId,
+      mode,
+      title: exam.title || 'Full 100-Mark MAT Exam',
+      maxMarks,
       submittedAt: new Date().toISOString(),
       writtenScore,
       totalMerit,
@@ -722,6 +953,12 @@
     saveActiveExam(null);
 
     state.lastResult = {
+      mode,
+      title: exam.title || 'Full 100-Mark MAT Exam',
+      examConfig: exam.examConfig || { mode: 'full' },
+      maxMarks,
+      passMark,
+      scaledWritten100,
       autoSubmitted,
       writtenScore,
       passed,
@@ -732,6 +969,7 @@
       accuracyPct,
       timeTaken,
       subjectStats,
+      chapterStats,
       reviewItems,
     };
 
@@ -747,15 +985,36 @@
     const res = state.lastResult;
     if (!res) return;
 
+    const isFull = res.mode === 'full';
     document.getElementById('auto-submit-banner').hidden = !res.autoSubmitted;
-    document.getElementById('res-written-score').textContent = `${res.writtenScore.toFixed(2)} / 100.00`;
+    document.getElementById('res-hero-badge').textContent = isFull
+      ? 'OFFICIAL MERIT SCORECARD'
+      : (res.mode === 'subject' ? 'SUBJECT-WISE EXAM SCORECARD' : 'CHAPTER-WISE EXAM SCORECARD');
+    document.getElementById('res-exam-title').textContent = res.title;
+    document.getElementById('btn-retake-exam').textContent = isFull
+      ? 'Start Another Fresh 100-Mark Exam'
+      : `Retake Fresh ${res.title}`;
+
+    document.getElementById('res-written-score').textContent = `${res.writtenScore.toFixed(2)} / ${res.maxMarks.toFixed(2)}`;
+    document.getElementById('res-pass-threshold').textContent = `Pass threshold: ${res.passMark.toFixed(2)} (40%)`;
+
+    document.getElementById('res-merit-label').textContent = isFull ? 'Ultimate Merit Score' : 'Projected Merit Pace';
     document.getElementById('res-total-merit').textContent = `${res.totalMerit.toFixed(2)} / 300.00`;
+    document.getElementById('res-merit-note').textContent = isFull
+      ? 'Written + Locked GPA'
+      : `Scaled ${res.scaledWritten100.toFixed(2)}/100 Written + 191.75 GPA`;
 
     const badge = document.getElementById('res-pass-badge');
     badge.className = `pass-badge ${res.passed ? 'passed' : 'failed'}`;
-    badge.textContent = res.passed
-      ? 'PASSED (≥ 40.00 Eligible)'
-      : 'DISQUALIFIED (< 40.00 Pass Mark)';
+    if (isFull) {
+      badge.textContent = res.passed
+        ? 'PASSED (≥ 40.00 Eligible)'
+        : 'DISQUALIFIED (< 40.00 Pass Mark)';
+    } else {
+      badge.textContent = res.passed
+        ? `PASSED PACE (≥ ${res.passMark.toFixed(2)})`
+        : `BELOW PASS PACE (< ${res.passMark.toFixed(2)})`;
+    }
 
     document.getElementById('res-correct').textContent = String(res.correctCount);
     document.getElementById('res-wrong').textContent = String(res.wrongCount);
@@ -763,26 +1022,52 @@
     document.getElementById('res-accuracy').textContent = `${res.accuracyPct}%`;
     document.getElementById('res-time-taken').textContent = res.timeTaken;
 
-    // Subject breakdown table
+    // Breakdown table: 5 Subjects for Full MAT, Chapter-Wise for Subject/Chapter exams
     const tbody = document.getElementById('res-subject-breakdown');
-    tbody.innerHTML = SUBJECT_KEYS.map((key) => {
-      const s = res.subjectStats[key];
-      const att = s.correct + s.wrong;
-      const acc = att > 0 ? `${Math.round((s.correct / att) * 100)}%` : '—';
-      return `
-        <tr>
-          <td><strong>${escapeHtml(SUBJECT_LABELS[key])}</strong></td>
-          <td>${s.total}</td>
-          <td>${s.correct}</td>
-          <td>${s.wrong}</td>
-          <td>${s.skipped}</td>
-          <td><strong>${s.net.toFixed(2)}</strong> / ${s.total}</td>
-          <td>${acc}</td>
-        </tr>
-      `;
-    }).join('');
+    if (isFull) {
+      document.getElementById('res-breakdown-heading').textContent = 'Subject-Wise Performance Breakdown';
+      document.getElementById('res-breakdown-col1').textContent = 'Subject';
+      tbody.innerHTML = SUBJECT_KEYS.map((key) => {
+        const s = res.subjectStats[key];
+        const att = s.correct + s.wrong;
+        const acc = att > 0 ? `${Math.round((s.correct / att) * 100)}%` : '—';
+        return `
+          <tr>
+            <td><strong>${escapeHtml(SUBJECT_LABELS[key])}</strong></td>
+            <td>${s.total}</td>
+            <td>${s.correct}</td>
+            <td>${s.wrong}</td>
+            <td>${s.skipped}</td>
+            <td><strong>${s.net.toFixed(2)}</strong> / ${s.total}</td>
+            <td>${acc}</td>
+          </tr>
+        `;
+      }).join('');
+    } else {
+      document.getElementById('res-breakdown-heading').textContent = 'Chapter-Wise Performance Breakdown';
+      document.getElementById('res-breakdown-col1').textContent = 'Chapter';
+      const rows = Object.entries(res.chapterStats).sort((a, b) => b[1].total - a[1].total || a[0].localeCompare(b[0]));
+      tbody.innerHTML = rows.map(([chapName, s]) => {
+        const att = s.correct + s.wrong;
+        const acc = att > 0 ? `${Math.round((s.correct / att) * 100)}%` : '—';
+        return `
+          <tr>
+            <td><strong>${escapeHtml(chapName)}</strong></td>
+            <td>${s.total}</td>
+            <td>${s.correct}</td>
+            <td>${s.wrong}</td>
+            <td>${s.skipped}</td>
+            <td><strong>${s.net.toFixed(2)}</strong> / ${s.total}</td>
+            <td>${acc}</td>
+          </tr>
+        `;
+      }).join('');
+    }
 
-    // Update tab counts
+    document.getElementById('rev-section-heading').textContent =
+      `Answer Key & English Explanations (1–${res.reviewItems.length})`;
+    document.getElementById('rev-subject-select').hidden = !isFull;
+
     document.getElementById('rev-filter-all').textContent = `All (${res.reviewItems.length})`;
     document.getElementById('rev-filter-wrong').textContent = `Wrong Only (${res.wrongCount})`;
     document.getElementById('rev-filter-skipped').textContent = `Skipped Only (${res.skippedCount})`;
@@ -805,7 +1090,7 @@
 
     const filtered = res.reviewItems.filter((item) => {
       if (state.reviewFilter !== 'all' && item.status !== state.reviewFilter) return false;
-      if (state.reviewSubject !== 'all' && item.questionObj.subject !== state.reviewSubject) return false;
+      if (res.mode === 'full' && state.reviewSubject !== 'all' && item.questionObj.subject !== state.reviewSubject) return false;
       return true;
     });
 
@@ -889,9 +1174,8 @@
       noticeEl.textContent = `Requests open directly in your GitHub repository (${APP_CONFIG.githubRepo}). Nothing updates live until you approve it.`;
       submitBtn.textContent = 'Open GitHub Request';
     } else {
-      noticeEl.textContent =
-        'Direct GitHub Issue submission activates automatically once GitHub Pages is connected in Step 4. For now, use "Copy Request Details" below.';
-      submitBtn.textContent = 'Open GitHub Request (Step 4)';
+      noticeEl.textContent = 'Use "Copy Request Details" below to save your request.';
+      submitBtn.textContent = 'Open GitHub Request';
     }
 
     document.getElementById('modal-request').hidden = false;
@@ -941,7 +1225,6 @@
     const { title, body } = buildRequestPayload();
     if (!APP_CONFIG.githubRepo) {
       copyRequestDetails();
-      showToast('GitHub repo connects in Step 4 — details copied to clipboard!', 3000);
       return;
     }
     const url = `https://github.com/${APP_CONFIG.githubRepo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
@@ -951,8 +1234,64 @@
 
   /* ===================== EVENT WIRING & INIT ===================== */
   function wireEvents() {
-    // Lobby
-    document.getElementById('btn-start-exam').addEventListener('click', startNewExam);
+    // Exam Mode Tabs
+    ['full', 'subject', 'chapter'].forEach((m) => {
+      document.getElementById(`mode-tab-${m}`).addEventListener('click', () => {
+        state.selectedMode = m;
+        updateModePanelsAndCTA();
+      });
+    });
+
+    // Subject Mode controls
+    document.getElementById('subj-exam-select').addEventListener('change', (e) => {
+      state.subjectModeSubject = e.target.value;
+      updateModePanelsAndCTA();
+    });
+    document.getElementById('subj-exam-count').addEventListener('change', (e) => {
+      state.subjectModeCount = Number(e.target.value);
+      updateModePanelsAndCTA();
+    });
+
+    // Chapter Mode controls
+    document.getElementById('chap-exam-subject').addEventListener('change', (e) => {
+      state.chapterModeSubject = e.target.value;
+      renderChapterChecklist(true);
+      updateModePanelsAndCTA();
+    });
+    document.getElementById('chap-exam-count').addEventListener('change', (e) => {
+      state.chapterModeCount = e.target.value;
+      updateModePanelsAndCTA();
+    });
+    document.getElementById('chap-exam-list').addEventListener('change', (e) => {
+      const box = e.target.closest('.chap-checkbox');
+      if (!box) return;
+      if (box.checked) {
+        state.chapterModeSelected.add(box.value);
+      } else {
+        state.chapterModeSelected.delete(box.value);
+      }
+      updateModePanelsAndCTA();
+    });
+    document.getElementById('btn-chap-all').addEventListener('click', () => {
+      const chapters = getChaptersForSubject(state.chapterModeSubject);
+      state.chapterModeSelected = new Set(chapters.map((c) => c.name));
+      document.querySelectorAll('#chap-exam-list .chap-checkbox').forEach((cb) => {
+        cb.checked = true;
+      });
+      updateModePanelsAndCTA();
+    });
+    document.getElementById('btn-chap-none').addEventListener('click', () => {
+      state.chapterModeSelected.clear();
+      document.querySelectorAll('#chap-exam-list .chap-checkbox').forEach((cb) => {
+        cb.checked = false;
+      });
+      updateModePanelsAndCTA();
+    });
+
+    // Lobby buttons
+    document.getElementById('btn-start-exam').addEventListener('click', () => {
+      startConfiguredExam(buildExamConfigFromLobby());
+    });
     document.getElementById('btn-resume-exam').addEventListener('click', resumeSavedExam);
     document.getElementById('btn-sync-bank').addEventListener('click', () => syncQuestionBank(true));
     document.getElementById('btn-open-request').addEventListener('click', () => openRequestModal());
@@ -1008,7 +1347,12 @@
       renderLobby();
       showView('view-lobby');
     });
-    document.getElementById('btn-retake-exam').addEventListener('click', startNewExam);
+    document.getElementById('btn-retake-exam').addEventListener('click', () => {
+      const cfg = state.lastResult && state.lastResult.examConfig
+        ? state.lastResult.examConfig
+        : { mode: 'full' };
+      startConfiguredExam(cfg);
+    });
 
     document.getElementById('rev-filter-all').addEventListener('click', () => {
       state.reviewFilter = 'all';
@@ -1053,9 +1397,8 @@
     renderLobby();
     await syncQuestionBank(false);
 
-    // If an ongoing exam has already expired while browser was closed, finalize immediately
     const saved = loadActiveExam();
-    if (saved && Date.now() >= saved.endTimeMs) {
+    if (saved && Array.isArray(saved.questions) && saved.questions.length > 0 && Date.now() >= saved.endTimeMs) {
       state.activeExam = saved;
       finalizeExam(true);
     }

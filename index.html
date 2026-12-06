@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>For Dola</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M26 16h12v10h10v12H38v10H26V38H16V26h10z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="dola-portrait.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,16 +15,21 @@
   <!-- ===================== VIEW 1: LOBBY / DASHBOARD ===================== -->
   <main id="view-lobby" class="container view-section">
     <header class="hero-header">
-      <div class="hero-badge">FOR DOLA · DGME MBBS / BDS ADMISSION SIMULATOR · ENGLISH VERSION</div>
-      <h1>Medical Admission Test (MAT)</h1>
-      <p class="hero-subtitle">Strict 100-Mark, 60-Minute OMR Exam with Permanent Black-Ink Lock &amp; 300-Mark Merit Calculation</p>
+      <div class="hero-brand-row">
+        <img src="dola-portrait.png" alt="For Dola" class="hero-portrait" />
+        <div>
+          <div class="hero-badge">FOR DOLA · DGME MBBS / BDS ADMISSION SIMULATOR · ENGLISH VERSION</div>
+          <h1>Medical Admission Test (MAT)</h1>
+          <p class="hero-subtitle">Full 100-Mark MAT, Subject-Wise, &amp; Chapter-Wise OMR Exams · Permanent Black-Ink Lock &amp; 300-Mark Merit Calculator</p>
+        </div>
+      </div>
     </header>
 
     <!-- Ongoing Exam Resume Banner (shown only if active exam exists) -->
     <section id="resume-banner" class="resume-banner" hidden>
       <div class="resume-banner-text">
         <strong>Ongoing Exam Detected</strong>
-        <span id="resume-banner-detail">You have an unfinished 60-minute exam in progress.</span>
+        <span id="resume-banner-detail">You have an unfinished exam in progress.</span>
       </div>
       <button id="btn-resume-exam" class="btn btn-amber" type="button">Resume Ongoing Exam</button>
     </section>
@@ -55,21 +61,95 @@
         </div>
       </section>
 
-      <!-- Exam Rules Summary Card -->
+      <!-- Exam Mode Launcher Card -->
       <section class="card rules-card">
         <div class="card-header">
-          <h2>Official Exam Hall Rules</h2>
+          <h2>Choose Exam Mode</h2>
           <span class="pill pill-teal">STRICT OMR</span>
         </div>
-        <ul class="rules-list">
-          <li><strong>100 Mixed MCQs (1–100):</strong> 30 Biology, 25 Chemistry, 20 Physics, 15 English, 10 GK — shuffled randomly with no subject labels during the exam.</li>
-          <li><strong>60:00 Strict Timer:</strong> Auto-submits the exact second time expires, or finish early anytime.</li>
-          <li><strong>Negative Marking:</strong> <code>+1.00</code> Correct · <code>−0.25</code> Wrong · <code>0.00</code> Skipped · Pass Mark: <strong>40.00 / 100</strong>.</li>
-          <li><strong>Black-Ink OMR Lock:</strong> Once you click a bubble (A/B/C/D), it is permanently locked and cannot be changed or cleared.</li>
-        </ul>
+
+        <!-- 3-Mode Selector Tabs -->
+        <div class="exam-mode-tabs" role="tablist" aria-label="Exam Mode">
+          <button id="mode-tab-full" class="exam-mode-tab active" type="button" role="tab" aria-selected="true">
+            Full 100-Mark MAT
+          </button>
+          <button id="mode-tab-subject" class="exam-mode-tab" type="button" role="tab" aria-selected="false">
+            Subject-Wise Exam
+          </button>
+          <button id="mode-tab-chapter" class="exam-mode-tab" type="button" role="tab" aria-selected="false">
+            Chapter-Wise Exam
+          </button>
+        </div>
+
+        <!-- Panel 1: Full 100-Mark MAT -->
+        <div id="panel-mode-full" class="mode-panel">
+          <ul class="rules-list">
+            <li><strong>100 Mixed MCQs (1–100):</strong> 30 Biology, 25 Chemistry, 20 Physics, 15 English, 10 GK — drawn evenly across all chapters and shuffled randomly.</li>
+            <li><strong>60:00 Strict Timer:</strong> Auto-submits at 00:00, or finish early anytime.</li>
+            <li><strong>Negative Marking:</strong> <code>+1.00</code> Correct · <code>−0.25</code> Wrong · <code>0.00</code> Skipped · Pass Mark: <strong>40.00 / 100</strong>.</li>
+            <li><strong>Black-Ink OMR Lock:</strong> Once you click a bubble (A/B/C/D), it is permanently locked and cannot be changed.</li>
+          </ul>
+        </div>
+
+        <!-- Panel 2: Subject-Wise Exam -->
+        <div id="panel-mode-subject" class="mode-panel" hidden>
+          <div class="mode-form-grid">
+            <div class="form-group">
+              <label for="subj-exam-select">Select Subject</label>
+              <select id="subj-exam-select" class="select-input full-width"></select>
+            </div>
+            <div class="form-group">
+              <label for="subj-exam-count">Questions &amp; Time (36s / Q)</label>
+              <select id="subj-exam-count" class="select-input full-width">
+                <option value="25">25 MCQs · 15:00 Mins</option>
+                <option value="50" selected>50 MCQs · 30:00 Mins</option>
+                <option value="100">100 MCQs · 60:00 Mins</option>
+              </select>
+            </div>
+          </div>
+          <p class="mode-rule-note">
+            Draws unseen-first questions spread across all chapters of the chosen subject · <code>+1.00</code> / <code>−0.25</code> · Strict Black-Ink OMR Lock · 40% pass pace.
+          </p>
+        </div>
+
+        <!-- Panel 3: Chapter-Wise Exam -->
+        <div id="panel-mode-chapter" class="mode-panel" hidden>
+          <div class="mode-form-grid">
+            <div class="form-group">
+              <label for="chap-exam-subject">Select Subject</label>
+              <select id="chap-exam-subject" class="select-input full-width">
+                <option value="biology">Biology</option>
+                <option value="chemistry">Chemistry</option>
+                <option value="physics">Physics</option>
+                <option value="english">English</option>
+                <option value="gk">General Knowledge</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="chap-exam-count">Questions &amp; Time (36s / Q)</label>
+              <select id="chap-exam-count" class="select-input full-width">
+                <option value="15">15 MCQs · 09:00 Mins</option>
+                <option value="25" selected>25 MCQs · 15:00 Mins</option>
+                <option value="50">50 MCQs · 30:00 Mins</option>
+                <option value="all">All Available (up to 100)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chap-picker-header">
+            <span class="chap-picker-label">Select Chapter(s)</span>
+            <div class="chap-picker-actions">
+              <button id="btn-chap-all" class="btn-link" type="button">Select All</button>
+              <span>·</span>
+              <button id="btn-chap-none" class="btn-link" type="button">Clear</button>
+            </div>
+          </div>
+          <div id="chap-exam-list" class="chap-checklist"></div>
+        </div>
+
         <div class="cta-wrap">
           <button id="btn-start-exam" class="btn btn-primary btn-lg" type="button" disabled>
-            Start 100-Mark MAT Exam (60 Mins)
+            Start Full 100-Mark MAT Exam (60 Mins)
           </button>
           <p id="start-helper-text" class="helper-text">Loading question bank…</p>
         </div>
@@ -114,8 +194,9 @@
           <thead>
             <tr>
               <th>Date</th>
-              <th>Written (/100)</th>
-              <th>Total Merit (/300)</th>
+              <th>Exam</th>
+              <th>Written</th>
+              <th>Merit Pace (/300)</th>
               <th>Status</th>
               <th>Correct / Wrong / Skipped</th>
               <th>Time</th>
@@ -132,9 +213,10 @@
     <header id="exam-topbar" class="exam-topbar">
       <div class="exam-topbar-inner">
         <div class="exam-title-block">
-          <span class="exam-title-main">MBBS / BDS Admission Test</span>
+          <img src="dola-portrait.png" alt="" class="topbar-portrait" />
+          <span id="exam-title-main" class="exam-title-main">MBBS / BDS Admission Test</span>
           <span class="exam-progress-pills">
-            <span class="prog-pill prog-answered">Answered: <strong id="exam-answered-count">0</strong>/100</span>
+            <span class="prog-pill prog-answered">Answered: <strong id="exam-answered-count">0</strong>/<span id="exam-total-count">100</span></span>
             <span class="prog-pill prog-skipped">Skipped: <strong id="exam-skipped-count">100</strong></span>
           </span>
         </div>
@@ -151,7 +233,7 @@
     </header>
 
     <div class="exam-layout">
-      <!-- Left: Scrollable 1–100 Question Booklet -->
+      <!-- Left: Scrollable Question Booklet -->
       <div class="exam-paper-col">
         <div class="omr-warning-strip">
           <strong>Strict OMR Ink Rule:</strong> Clicking any bubble (A, B, C, or D) permanently locks that question. Unanswered questions score 0.00; wrong answers deduct −0.25.
@@ -159,10 +241,10 @@
         <div id="questions-container" class="questions-list"></div>
       </div>
 
-      <!-- Right: Sticky 1–100 OMR Navigator -->
+      <!-- Right: Sticky OMR Navigator -->
       <aside id="omr-sidebar" class="omr-sidebar" aria-label="OMR Question Navigator">
         <div class="omr-sidebar-header">
-          <h3>OMR Sheet (1–100)</h3>
+          <h3 id="omr-sidebar-title">OMR Sheet (1–100)</h3>
           <button id="btn-close-omr" class="btn-icon-close" type="button" aria-label="Close OMR Drawer">×</button>
         </div>
         <div class="omr-filter-bar">
@@ -182,20 +264,20 @@
   <!-- ===================== VIEW 3: RESULTS & REVIEW ===================== -->
   <main id="view-results" class="container view-section" hidden>
     <div id="auto-submit-banner" class="auto-submit-banner" hidden>
-      <strong>Time's Up! Exam Auto-Submitted at 60:00.</strong> Your inked OMR responses have been finalized below.
+      <strong>Time's Up! Exam Auto-Submitted.</strong> Your inked OMR responses have been finalized below.
     </div>
 
     <div class="results-top-actions">
       <button id="btn-back-lobby" class="btn btn-outline" type="button">← Back to Dashboard</button>
-      <button id="btn-retake-exam" class="btn btn-primary" type="button">Start Another Fresh 100-Mark Exam</button>
+      <button id="btn-retake-exam" class="btn btn-primary" type="button">Start Another Fresh Exam</button>
     </div>
 
     <!-- Hero Merit Scorecard -->
     <section class="card scorecard-hero">
       <div class="scorecard-header">
         <div>
-          <span class="hero-badge">OFFICIAL MERIT SCORECARD</span>
-          <h2>Ultimate Exam Result</h2>
+          <span id="res-hero-badge" class="hero-badge">OFFICIAL MERIT SCORECARD</span>
+          <h2 id="res-exam-title">Ultimate Exam Result</h2>
         </div>
         <div id="res-pass-badge" class="pass-badge">—</div>
       </div>
@@ -204,7 +286,7 @@
         <div class="metric-tile metric-written">
           <span class="metric-label">Written Exam Score</span>
           <strong id="res-written-score" class="metric-value">0.00 / 100.00</strong>
-          <small>Pass threshold: 40.00</small>
+          <small id="res-pass-threshold">Pass threshold: 40.00 (40%)</small>
         </div>
         <div class="metric-tile metric-gpa">
           <span class="metric-label">Locked GPA Score (1st-Timer)</span>
@@ -212,9 +294,9 @@
           <small>SSC 75.00 + HSC 116.75</small>
         </div>
         <div class="metric-tile metric-total">
-          <span class="metric-label">Ultimate Merit Score</span>
+          <span id="res-merit-label" class="metric-label">Ultimate Merit Score</span>
           <strong id="res-total-merit" class="metric-value">191.75 / 300.00</strong>
-          <small>Written + Locked GPA</small>
+          <small id="res-merit-note">Written + Locked GPA</small>
         </div>
       </div>
 
@@ -227,16 +309,16 @@
       </div>
     </section>
 
-    <!-- 5-Subject Breakdown -->
+    <!-- Subject / Chapter Breakdown -->
     <section class="card">
       <div class="card-header">
-        <h2>Subject-Wise Performance Breakdown</h2>
+        <h2 id="res-breakdown-heading">Subject-Wise Performance Breakdown</h2>
       </div>
       <div class="table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Subject</th>
+              <th id="res-breakdown-col1">Subject</th>
               <th>Total</th>
               <th>Correct (+1)</th>
               <th>Wrong (−0.25)</th>
@@ -253,10 +335,10 @@
     <!-- Answer Key & Explanations -->
     <section class="card review-section">
       <div class="card-header review-header">
-        <h2>Answer Key &amp; English Explanations (1–100)</h2>
+        <h2 id="rev-section-heading">Answer Key &amp; English Explanations</h2>
         <div class="review-controls">
           <div class="review-filter-tabs">
-            <button id="rev-filter-all" class="rev-tab active" type="button">All (100)</button>
+            <button id="rev-filter-all" class="rev-tab active" type="button">All</button>
             <button id="rev-filter-wrong" class="rev-tab" type="button">Wrong Only</button>
             <button id="rev-filter-skipped" class="rev-tab" type="button">Skipped Only</button>
             <button id="rev-filter-correct" class="rev-tab" type="button">Correct Only</button>
@@ -297,7 +379,7 @@
       </div>
 
       <p id="req-github-notice" class="modal-notice">
-        Nothing in the live question bank changes without your permission. Submitting a request sends it to your GitHub Issues inbox once GitHub Pages is connected in Step 4.
+        Nothing in the live question bank changes without your permission. Submitting a request sends it to your GitHub Issues inbox.
       </p>
 
       <div class="form-group">
@@ -310,7 +392,7 @@
 
       <div class="form-group">
         <label for="req-question-id">Question ID (optional — auto-filled when reporting from Review)</label>
-        <input id="req-question-id" class="text-input" type="text" placeholder="e.g., BIO-S001" />
+        <input id="req-question-id" class="text-input" type="text" placeholder="e.g., BIO-0001" />
       </div>
 
       <div class="form-group">

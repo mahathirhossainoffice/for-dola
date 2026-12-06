@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>For Dola — Question Bank Progress</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M26 16h12v10h10v12H38v10H26V38H16V26h10z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="dola-portrait.png" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     .progress-top-bar {
@@ -101,7 +102,7 @@
       width: 100%;
       height: 11px;
       border-radius: 999px;
-      background: #e2e8f0;
+      background: #fce7f3;
       overflow: hidden;
     }
     .bar-fill {
@@ -148,7 +149,7 @@
       width: 100%;
       height: 6px;
       border-radius: 999px;
-      background: #e2e8f0;
+      background: #fce7f3;
       overflow: hidden;
     }
     .chapter-bar-fill {
@@ -178,10 +179,13 @@
 <body>
   <main class="container">
     <div class="progress-top-bar">
-      <div>
-        <div class="hero-badge">DEDUPLICATED PDF EXTRACTION TRACKER · LIVE DATA</div>
-        <h1 style="margin: 0; font-size: 1.7rem;">MAT Question Bank Progress</h1>
-        <p id="prog-meta-line" class="hero-subtitle">Loading live manifest and chapter statistics…</p>
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <img src="dola-portrait.png" alt="For Dola" class="hero-portrait" style="width: 68px; height: 68px;" />
+        <div>
+          <div class="hero-badge">FOR DOLA · DEDUPLICATED PDF EXTRACTION TRACKER · LIVE DATA</div>
+          <h1 style="margin: 0; font-size: 1.7rem;">MAT Question Bank Progress</h1>
+          <p id="prog-meta-line" class="hero-subtitle">Loading live manifest and chapter statistics…</p>
+        </div>
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
         <a href="index.html" class="btn btn-outline">← Open Exam Simulator</a>
@@ -238,7 +242,7 @@
           <span id="overall-nums" class="bar-nums">0 / 0 (0%)</span>
         </div>
         <div class="bar-track bar-track-lg">
-          <div id="overall-fill" class="bar-fill" style="width: 0%; background: #0f766e;"></div>
+          <div id="overall-fill" class="bar-fill" style="width: 0%; background: #db2777;"></div>
         </div>
       </div>
 
@@ -278,11 +282,11 @@
       'use strict';
 
       const SUBJECT_META = [
-        { key: 'biology',   label: 'Biology (Botany + Zoology)', short: 'Bio',  quota: 30, bookTotal: 6338, target20: 600, color: '#0f766e' },
-        { key: 'chemistry', label: 'Chemistry (1st & 2nd Paper)', short: 'Chem', quota: 25, bookTotal: 5548, target20: 500, color: '#0284c7' },
-        { key: 'physics',   label: 'Physics (1st & 2nd Paper)',   short: 'Phy',  quota: 20, bookTotal: 5357, target20: 400, color: '#7c3aed' },
-        { key: 'english',   label: 'English',                     short: 'Eng',  quota: 15, bookTotal: 5695, target20: 300, color: '#d97706' },
-        { key: 'gk',        label: 'General Knowledge',           short: 'GK',   quota: 10, bookTotal: 3200, target20: 200, color: '#be123c' },
+        { key: 'biology',   label: 'Biology (Botany + Zoology)', short: 'Bio',  quota: 30, bookTotal: 6338, target20: 600, color: '#db2777' },
+        { key: 'chemistry', label: 'Chemistry (1st & 2nd Paper)', short: 'Chem', quota: 25, bookTotal: 5548, target20: 500, color: '#ec4899' },
+        { key: 'physics',   label: 'Physics (1st & 2nd Paper)',   short: 'Phy',  quota: 20, bookTotal: 5357, target20: 400, color: '#9333ea' },
+        { key: 'english',   label: 'English',                     short: 'Eng',  quota: 15, bookTotal: 5695, target20: 300, color: '#e11d48' },
+        { key: 'gk',        label: 'General Knowledge',           short: 'GK',   quota: 10, bookTotal: 3200, target20: 200, color: '#be185d' },
       ];
 
       const JOYKOLY_TOTAL = 5300;
