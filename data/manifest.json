@@ -1,0 +1,23 @@
+{
+  "version": "2.2.0",
+  "updatedAt": "2026-12-06T18:49:28+06:00",
+  "isSample": false,
+  "githubRepo": "mahathirhossainoffice/for-dola",
+  "counts": {
+    "biology": 997,
+    "chemistry": 495,
+    "physics": 511,
+    "english": 465,
+    "gk": 493
+  },
+  "total": 2961,
+  "duplicatesRemoved": 53,
+  "pagesProcessed": 180,
+  "chapterCounts": {
+    "biology": 28,
+    "chemistry": 10,
+    "physics": 25,
+    "english": 27,
+    "gk": 25
+  }
+}
