@@ -272,7 +272,7 @@
   {
     "id": "PHY-0019",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Ishaque Sir)",
     "question": "Which of the following is a vector quantity?",
     "options": [
@@ -287,7 +287,7 @@
   {
     "id": "PHY-0020",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Ishaque Sir)",
     "question": "Which one is not a proper vector?",
     "options": [
@@ -302,7 +302,7 @@
   {
     "id": "PHY-0021",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "When a body covers a distance in a specific direction, what is it called?",
     "options": [
@@ -317,7 +317,7 @@
   {
     "id": "PHY-0022",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "The unit vector parallel to the vector A⃗ = 2î - ĵ + 2k̂ is-",
     "options": [
@@ -332,7 +332,7 @@
   {
     "id": "PHY-0023",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "If the initial point of a vector is fixed, what is it called?",
     "options": [
@@ -347,7 +347,7 @@
   {
     "id": "PHY-0024",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Pramanik Sir)",
     "question": "Which one is a vector quantity?",
     "options": [
@@ -362,7 +362,7 @@
   {
     "id": "PHY-0025",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Pramanik Sir)",
     "question": "In which of the following are all quantities vectors?",
     "options": [
@@ -377,7 +377,7 @@
   {
     "id": "PHY-0026",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Pramanik Sir)",
     "question": "If the initial point of a vector is not allowed to be shifted at will, then that vector is-",
     "options": [
@@ -392,7 +392,7 @@
   {
     "id": "PHY-0027",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Pramanik Sir)",
     "question": "Two vectors of the same kind having unequal magnitudes and opposite directions are called-",
     "options": [
@@ -407,7 +407,7 @@
   {
     "id": "PHY-0028",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Ishaque Sir)",
     "question": "Which one is a scalar quantity?",
     "options": [
@@ -422,7 +422,7 @@
   {
     "id": "PHY-0029",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Ishaque Sir)",
     "question": "Which one is the expression involving angular velocity?",
     "options": [
@@ -437,7 +437,7 @@
   {
     "id": "PHY-0030",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Ishaque Sir)",
     "question": "Which one is the relation among torque, position vector, and applied force?",
     "options": [
@@ -452,7 +452,7 @@
   {
     "id": "PHY-0031",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Ishaque Sir)",
     "question": "Which one is not a type of vector?",
     "options": [
@@ -467,7 +467,7 @@
   {
     "id": "PHY-0032",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Ishaque Sir)",
     "question": "Which one is not correct regarding a zero vector?",
     "options": [
@@ -482,7 +482,7 @@
   {
     "id": "PHY-0033",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Ishaque Sir)",
     "question": "Which vector is determined with respect to the origin of a frame of reference?",
     "options": [
@@ -497,7 +497,7 @@
   {
     "id": "PHY-0034",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Ishaque Sir)",
     "question": "What are two vector quantities of the same kind having equal magnitude and the same direction called?",
     "options": [
@@ -512,7 +512,7 @@
   {
     "id": "PHY-0035",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Ishaque Sir)",
     "question": "What are vectors lying in the same plane called?",
     "options": [
@@ -527,7 +527,7 @@
   {
     "id": "PHY-0036",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Ishaque Sir)",
     "question": "Which one is not correct in the case of equal vectors?",
     "options": [
@@ -542,7 +542,7 @@
   {
     "id": "PHY-0037",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Ishaque Sir)",
     "question": "What is a vector whose magnitude is zero called?",
     "options": [
@@ -557,7 +557,7 @@
   {
     "id": "PHY-0038",
     "subject": "physics",
-    "chapter": "Vector",
+    "chapter": "Vectors",
     "source": "Unmesh Master Bank (Ishaque Sir)",
     "question": "With the help of which vector is the change in position vector of a particle indicated?",
     "options": [
@@ -6287,7 +6287,7 @@
   {
     "id": "PHY-0420",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "Holding a charged body over a flame discharges it. Because-",
     "options": [
@@ -6302,7 +6302,7 @@
   {
     "id": "PHY-0421",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Pramanik Sir)",
     "question": "Which is a fundamental property of electrons and protons?",
     "options": [
@@ -6317,7 +6317,7 @@
   {
     "id": "PHY-0422",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Which one of the following can be the charge of a body?",
     "options": [
@@ -6332,7 +6332,7 @@
   {
     "id": "PHY-0423",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "The total charge on any body is an integral multiple of the charge of an electron; what is this called?",
     "options": [
@@ -6347,7 +6347,7 @@
   {
     "id": "PHY-0424",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "What is an imaginary charge of extremely small magnitude that does not exert force on any other charge called?",
     "options": [
@@ -6362,7 +6362,7 @@
   {
     "id": "PHY-0425",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "What is the charge of a proton?",
     "options": [
@@ -6377,7 +6377,7 @@
   {
     "id": "PHY-0426",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "If a pith ball and a rubber rod repel each other, what idea do we get about the charges of the pith ball and the rubber rod?",
     "options": [
@@ -6392,7 +6392,7 @@
   {
     "id": "PHY-0427",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "A positively charged body can be made neutral (uncharged) by touching it. Because-",
     "options": [
@@ -6407,7 +6407,7 @@
   {
     "id": "PHY-0428",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "When a body acquires the ability to attract another body due to friction, what is it called?",
     "options": [
@@ -6422,7 +6422,7 @@
   {
     "id": "PHY-0429",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "What is transferred from one body to another due to friction?",
     "options": [
@@ -6437,7 +6437,7 @@
   {
     "id": "PHY-0430",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "When does an atom become positively charged?",
     "options": [
@@ -6452,7 +6452,7 @@
   {
     "id": "PHY-0431",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "What happens when silk and cotton are rubbed together?",
     "options": [
@@ -6467,7 +6467,7 @@
   {
     "id": "PHY-0432",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "Which one of the following occurs during friction between Cu and Pt?",
     "options": [
@@ -6482,7 +6482,7 @@
   {
     "id": "PHY-0433",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Pramanik Sir)",
     "question": "Who named electric charges 'Positive charge' and 'Negative charge'?",
     "options": [
@@ -6497,7 +6497,7 @@
   {
     "id": "PHY-0434",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "What is the value of the dielectric constant of air?",
     "options": [
@@ -6512,7 +6512,7 @@
   {
     "id": "PHY-0435",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Which one is the unit of permittivity in vacuum?",
     "options": [
@@ -6527,7 +6527,7 @@
   {
     "id": "PHY-0436",
     "subject": "physics",
-    "chapter": "Electrostatics",
+    "chapter": "Static Electricity",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "What does ε indicate?",
     "options": [
@@ -6857,7 +6857,7 @@
   {
     "id": "PHY-0458",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Pramanik Sir)",
     "question": "Weber (Wb) is the unit of which of the following?",
     "options": [
@@ -6872,7 +6872,7 @@
   {
     "id": "PHY-0459",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Pramanik Sir)",
     "question": "In Fleming's left-hand rule, magnetic field, electric current, and magnetic force are indicated respectively by-",
     "options": [
@@ -6887,7 +6887,7 @@
   {
     "id": "PHY-0460",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Pramanik Sir)",
     "question": "What will be the direction of the force acting on an electron moving in a magnetic field (not parallel to the field)?",
     "options": [
@@ -6902,7 +6902,7 @@
   {
     "id": "PHY-0461",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Who discovered the magnetic effect of electric current?",
     "options": [
@@ -6917,7 +6917,7 @@
   {
     "id": "PHY-0462",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "From Oersted's experiment, we get the concept of-",
     "options": [
@@ -6932,7 +6932,7 @@
   {
     "id": "PHY-0463",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Which statement regarding magnetic field is incorrect?",
     "options": [
@@ -6947,7 +6947,7 @@
   {
     "id": "PHY-0464",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Where is Maxwell's corkscrew rule used?",
     "options": [
@@ -6962,7 +6962,7 @@
   {
     "id": "PHY-0465",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Which one of the following is correct?",
     "options": [
@@ -6977,7 +6977,7 @@
   {
     "id": "PHY-0466",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Which information regarding the magnetic permeability of free space is incorrect?",
     "options": [
@@ -6992,7 +6992,7 @@
   {
     "id": "PHY-0467",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "If the angle between A⃗ and B⃗ is θ, which one of the following is correct?",
     "options": [
@@ -7007,7 +7007,7 @@
   {
     "id": "PHY-0468",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "On which particle does an electric field or magnetic field have no effect?",
     "options": [
@@ -7022,7 +7022,7 @@
   {
     "id": "PHY-0469",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "By which of the following is magnetic field denoted?",
     "options": [
@@ -7037,7 +7037,7 @@
   {
     "id": "PHY-0470",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "A surface of area 0.4 m² makes an angle of 30° with a uniform magnetic field of 4 × 10⁻⁵ T. What is the magnetic flux?",
     "options": [
@@ -7052,7 +7052,7 @@
   {
     "id": "PHY-0471",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Magnetic lines of induction-",
     "options": [
@@ -7067,7 +7067,7 @@
   {
     "id": "PHY-0472",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "A wire of length L carrying current I is bent into a circle. What is the magnitude of the magnetic field at the center of this circle?",
     "options": [
@@ -7082,7 +7082,7 @@
   {
     "id": "PHY-0473",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "The magnetic field produced at a point near a conductor due to current I flowing through the conductor satisfies-",
     "options": [
@@ -7097,7 +7097,7 @@
   {
     "id": "PHY-0474",
     "subject": "physics",
-    "chapter": "Magnetic Effects of Electric Current and Magnetism",
+    "chapter": "Magnetic Effect of Current and Magnetism",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Through which equation is the Biot-Savart law expressed?",
     "options": [
@@ -7337,7 +7337,7 @@
   {
     "id": "PHY-0490",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Energy gap of a semiconductor is-",
     "options": [
@@ -7352,7 +7352,7 @@
   {
     "id": "PHY-0491",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Adding which element below to germanium produces an n-type semiconductor?",
     "options": [
@@ -7367,7 +7367,7 @@
   {
     "id": "PHY-0492",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Which one is not a characteristic of a semiconductor?",
     "options": [
@@ -7382,7 +7382,7 @@
   {
     "id": "PHY-0493",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Which one of the following is a semiconductor?",
     "options": [
@@ -7397,7 +7397,7 @@
   {
     "id": "PHY-0494",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "In a p-type semiconductor, the impurity added is a-",
     "options": [
@@ -7412,7 +7412,7 @@
   {
     "id": "PHY-0495",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Mixing which impurity with pure germanium produces a p-type semiconductor?",
     "options": [
@@ -7427,7 +7427,7 @@
   {
     "id": "PHY-0496",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "At absolute zero temperature, a semiconductor behaves like which of the following?",
     "options": [
@@ -7442,7 +7442,7 @@
   {
     "id": "PHY-0497",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "When the valence band and conduction band overlap with each other, what is the nature of the substance?",
     "options": [
@@ -7457,7 +7457,7 @@
   {
     "id": "PHY-0498",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "The energy gap between the valence band and conduction band of a conducting substance is-",
     "options": [
@@ -7472,7 +7472,7 @@
   {
     "id": "PHY-0499",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "The number of electrons in the valence band and conduction band is equal in-",
     "options": [
@@ -7487,7 +7487,7 @@
   {
     "id": "PHY-0500",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Using which element of the periodic table is an n-type semiconductor obtained?",
     "options": [
@@ -7502,7 +7502,7 @@
   {
     "id": "PHY-0501",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "Adding which impurity to a pure silicon crystal makes it a p-type semiconductor?",
     "options": [
@@ -7517,7 +7517,7 @@
   {
     "id": "PHY-0502",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "In which of the following does the energy of electrons in the valence band and conduction band overlap?",
     "options": [
@@ -7532,7 +7532,7 @@
   {
     "id": "PHY-0503",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "The temperature coefficient of resistance of a semiconductor is-",
     "options": [
@@ -7547,7 +7547,7 @@
   {
     "id": "PHY-0504",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "How does the resistance of a semiconductor change when temperature increases?",
     "options": [
@@ -7562,7 +7562,7 @@
   {
     "id": "PHY-0505",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "To make a p-type semiconductor, the element doped into pure silicon is-",
     "options": [
@@ -7577,7 +7577,7 @@
   {
     "id": "PHY-0506",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Ishak Sir)",
     "question": "According to band theory, if there is no energy gap between the valence band and the conduction band, the material is-",
     "options": [
@@ -7592,7 +7592,7 @@
   {
     "id": "PHY-0507",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "Which one of the following is an energy band?",
     "options": [
@@ -7607,7 +7607,7 @@
   {
     "id": "PHY-0508",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "What is the order of resistivity of an insulating material?",
     "options": [
@@ -7622,7 +7622,7 @@
   {
     "id": "PHY-0509",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "What is the order of resistivity of a semiconductor material?",
     "options": [
@@ -7637,7 +7637,7 @@
   {
     "id": "PHY-0510",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "Which one of the following is not a characteristic of a semiconductor?",
     "options": [
@@ -7652,7 +7652,7 @@
   {
     "id": "PHY-0511",
     "subject": "physics",
-    "chapter": "Semiconductor and Electronics",
+    "chapter": "Semiconductors and Electronics",
     "source": "Unmesh Master Bank (Tapan Sir)",
     "question": "If the energy gap between the valence band and the conduction band is 0.7 eV, which of the following is it?",
     "options": [

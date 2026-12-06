@@ -3497,7 +3497,7 @@
   {
     "id": "BIO-0234",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "DAT 2022-23",
     "question": "Which of the following is correct regarding plasma?",
     "options": [
@@ -3512,7 +3512,7 @@
   {
     "id": "BIO-0235",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "DAT 2021-22",
     "question": "Which one is not a plasma protein?",
     "options": [
@@ -3527,7 +3527,7 @@
   {
     "id": "BIO-0236",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "DAT 2021-22",
     "question": "What percentage of a healthy adult human's body weight is blood?",
     "options": [
@@ -3542,7 +3542,7 @@
   {
     "id": "BIO-0237",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "MAT 2020-21",
     "question": "Blood is-",
     "options": [
@@ -3557,7 +3557,7 @@
   {
     "id": "BIO-0238",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "MAT 2012-13",
     "question": "The pH of blood depends on-",
     "options": [
@@ -3572,7 +3572,7 @@
   {
     "id": "BIO-0239",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "Unmesh Master Bank (Azmal Sir)",
     "question": "What is the pH value of human blood?",
     "options": [
@@ -3587,7 +3587,7 @@
   {
     "id": "BIO-0240",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "Unmesh Master Bank (Azmal Sir)",
     "question": "Which one is an inorganic constituent of blood plasma?",
     "options": [
@@ -3602,7 +3602,7 @@
   {
     "id": "BIO-0241",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "Unmesh Master Bank (Alim Sir)",
     "question": "Which scientist described the blood circulatory system of the human body?",
     "options": [
@@ -3617,7 +3617,7 @@
   {
     "id": "BIO-0242",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "Unmesh Master Bank (Alim Sir)",
     "question": "Which component of blood is studied in serology?",
     "options": [
@@ -3632,7 +3632,7 @@
   {
     "id": "BIO-0243",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "Unmesh Master Bank (Majeda Madam)",
     "question": "What is the percentage of organic substances in blood plasma?",
     "options": [
@@ -3647,7 +3647,7 @@
   {
     "id": "BIO-0244",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "Unmesh Master Bank (Majeda Madam)",
     "question": "Which one is a nitrogenous non-protein substance in blood plasma?",
     "options": [
@@ -3662,7 +3662,7 @@
   {
     "id": "BIO-0245",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "Unmesh Master Bank (Azmal Sir)",
     "question": "The temperature of human blood is-",
     "options": [
@@ -3677,7 +3677,7 @@
   {
     "id": "BIO-0246",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "Unmesh Master Bank (Azmal Sir)",
     "question": "The specific gravity of blood is approximately-",
     "options": [
@@ -3692,7 +3692,7 @@
   {
     "id": "BIO-0247",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "Unmesh Master Bank (Azmal Sir)",
     "question": "The proportion of blood plasma in blood is-",
     "options": [
@@ -3707,7 +3707,7 @@
   {
     "id": "BIO-0248",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "Unmesh Master Bank (Azmal Sir)",
     "question": "Which one is a non-protein nitrogenous substance?",
     "options": [
@@ -3722,7 +3722,7 @@
   {
     "id": "BIO-0249",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "Unmesh Master Bank (Azmal Sir)",
     "question": "Which one is an excretory substance of blood plasma?",
     "options": [
@@ -3737,7 +3737,7 @@
   {
     "id": "BIO-0250",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "Unmesh Master Bank (Azmal Sir)",
     "question": "In what form does most tissue CO₂ remain dissolved in blood plasma?",
     "options": [
@@ -3752,7 +3752,7 @@
   {
     "id": "BIO-0251",
     "subject": "biology",
-    "chapter": "Human Physiology: Blood Circulation",
+    "chapter": "Human Physiology: Blood and Circulation",
     "source": "Unmesh Master Bank (Alim Sir)",
     "question": "Which component maintains the acid-base balance of blood?",
     "options": [
@@ -10697,7 +10697,7 @@
   {
     "id": "BIO-0714",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "MAT 2022-23",
     "question": "Which one is not a density-determining characteristic of a population?",
     "options": [
@@ -10712,7 +10712,7 @@
   {
     "id": "BIO-0715",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Alim Sir)",
     "question": "Who first used the term 'species'?",
     "options": [
@@ -10727,7 +10727,7 @@
   {
     "id": "BIO-0716",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Alim Sir)",
     "question": "By which gene are animal species identified in DNA barcoding?",
     "options": [
@@ -10742,7 +10742,7 @@
   {
     "id": "BIO-0717",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Alim Sir)",
     "question": "What are species called if 80% of them are estimated to become extinct within the next 10 years?",
     "options": [
@@ -10757,7 +10757,7 @@
   {
     "id": "BIO-0718",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Azibur Sir)",
     "question": "Which is the basic unit of classification?",
     "options": [
@@ -10772,7 +10772,7 @@
   {
     "id": "BIO-0719",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Azibur Sir)",
     "question": "What are all organisms of the same species living in an area at a given time collectively called?",
     "options": [
@@ -10787,7 +10787,7 @@
   {
     "id": "BIO-0720",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Azibur Sir)",
     "question": "What are organisms of the same species living in a specific region at the same time called?",
     "options": [
@@ -10802,7 +10802,7 @@
   {
     "id": "BIO-0721",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Hasan Sir)",
     "question": "What do all communities of all living organisms together form?",
     "options": [
@@ -10817,7 +10817,7 @@
   {
     "id": "BIO-0722",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Hasan Sir)",
     "question": "What is meant by the physical environment?",
     "options": [
@@ -10832,7 +10832,7 @@
   {
     "id": "BIO-0723",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Hasan Sir)",
     "question": "The interaction between the biosphere and its physical environment is called—",
     "options": [
@@ -10847,7 +10847,7 @@
   {
     "id": "BIO-0724",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Hasan Sir)",
     "question": "Which one is not a characteristic of a population?",
     "options": [
@@ -10862,7 +10862,7 @@
   {
     "id": "BIO-0725",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Hasan Sir)",
     "question": "Which of the following is not a characteristic of a biotic community?",
     "options": [
@@ -10877,7 +10877,7 @@
   {
     "id": "BIO-0726",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Hasan Sir)",
     "question": "Which of the following is not a part of the physical environment?",
     "options": [
@@ -10892,7 +10892,7 @@
   {
     "id": "BIO-0727",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Hasan Sir)",
     "question": "In which layer is humus found in abundance?",
     "options": [
@@ -10907,7 +10907,7 @@
   {
     "id": "BIO-0728",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Hasan Sir)",
     "question": "Which one is a climatic factor in population distribution?",
     "options": [
@@ -10922,7 +10922,7 @@
   {
     "id": "BIO-0729",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Alim Sir)",
     "question": "Which of the following is not used in the DNA barcoding method?",
     "options": [
@@ -10937,7 +10937,7 @@
   {
     "id": "BIO-0730",
     "subject": "biology",
-    "chapter": "Environment and Conservation of Organisms",
+    "chapter": "Environment, Distribution and Conservation of Organisms",
     "source": "Unmesh Master Bank (Azibur Sir)",
     "question": "With the help of which can the rate and nature of population growth be determined?",
     "options": [
