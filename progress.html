@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Dola — Question Bank Progress</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M26 16h12v10h10v12H38v10H26V38H16V26h10z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .progress-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-card span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-card strong {
+      font-size: 1.55rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-card small {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .mode-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      background: var(--surface-alt);
+      gap: 4px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .bar-row {
+      margin-bottom: 16px;
+    }
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .bar-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .bar-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-left: 8px;
+    }
+    .bar-nums {
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .bar-track-lg {
+      height: 15px;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+    }
+    .chapter-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .chapter-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+    .chapter-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .chapter-subj-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .chapter-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .chapter-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+    .reserve-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .chapter-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="progress-top-bar">
+      <div>
+        <div class="hero-badge">DEDUPLICATED PDF EXTRACTION TRACKER · LIVE DATA</div>
+        <h1 style="margin: 0; font-size: 1.7rem;">MAT Question Bank Progress</h1>
+        <p id="prog-meta-line" class="hero-subtitle">Loading live manifest and chapter statistics…</p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="index.html" class="btn btn-outline">← Open Exam Simulator</a>
+        <button id="btn-refresh-progress" type="button" class="btn btn-primary">Refresh Live Data</button>
+      </div>
+    </div>
+
+    <!-- 4 KPI Tiles -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span>Unique MCQs Input</span>
+        <strong id="kpi-total">0</strong>
+        <small id="kpi-version">Version —</small>
+      </div>
+      <div class="kpi-card">
+        <span>Duplicates Removed</span>
+        <strong id="kpi-dupes">0</strong>
+        <small>Strict stem deduplication</small>
+      </div>
+      <div class="kpi-card">
+        <span>Chapters Covered</span>
+        <strong id="kpi-chapters">0</strong>
+        <small>Multi-chapter stratified draw</small>
+      </div>
+      <div class="kpi-card">
+        <span>Full Unique Exams</span>
+        <strong id="kpi-exams">0</strong>
+        <small>Non-repeating 100-MCQ sets</small>
+      </div>
+    </section>
+
+    <!-- Main Progress Bars Card -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Deduplicated Progress vs. PDF Question Banks</h2>
+          <p style="margin: 2px 0 0; font-size: 0.84rem; color: var(--text-muted);">
+            Switch between full raw PDF archive totals and a practical 20-exam (2,000 MCQ) milestone.
+          </p>
+        </div>
+        <div class="mode-toggle" role="group" aria-label="Progress denominator mode">
+          <button id="mode-full" type="button" class="mode-btn active">Full PDF Archive (~31,438 Qs)</button>
+          <button id="mode-target" type="button" class="mode-btn">20-Exam Target (2,000 Qs)</button>
+        </div>
+      </div>
+
+      <!-- Overall Bar -->
+      <div class="bar-row" style="padding-bottom: 16px; border-bottom: 1px solid var(--border-soft); margin-bottom: 18px;">
+        <div class="bar-label-row">
+          <div>
+            <span id="overall-title" class="bar-title">Overall Deduplicated Coverage</span>
+            <span id="overall-sub" class="bar-meta"></span>
+          </div>
+          <span id="overall-nums" class="bar-nums">0 / 0 (0%)</span>
+        </div>
+        <div class="bar-track bar-track-lg">
+          <div id="overall-fill" class="bar-fill" style="width: 0%; background: #0f766e;"></div>
+        </div>
+      </div>
+
+      <!-- 5 Subject Bars -->
+      <div id="subject-bars"></div>
+
+      <div class="reserve-note">
+        <span><strong>Included PDFs:</strong> 5 Unmesh Master Question Banks (26,138 printed Qs) + Joykoly Medi Model Test (5,300 Qs).</span>
+        <span><strong>Skipped/Reserve:</strong> Medico Question Bank (past MAT overlaps skipped; 15 model tests in reserve) · Final Touch (excluded — one-liners, not 4-option MCQs).</span>
+      </div>
+    </section>
+
+    <!-- Chapter-by-Chapter Distribution -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Multi-Chapter Syllabus Distribution</h2>
+          <p style="margin: 2px 0 0; font-size: 0.84rem; color: var(--text-muted);">
+            Live count of unique MCQs per chapter — confirming questions come from across the entire HSC &amp; MAT syllabus.
+          </p>
+        </div>
+        <div class="review-filter-tabs" id="chap-filter-tabs">
+          <button type="button" class="rev-tab active" data-subj="all">All Subjects</button>
+          <button type="button" class="rev-tab" data-subj="biology">Biology</button>
+          <button type="button" class="rev-tab" data-subj="chemistry">Chemistry</button>
+          <button type="button" class="rev-tab" data-subj="physics">Physics</button>
+          <button type="button" class="rev-tab" data-subj="english">English</button>
+          <button type="button" class="rev-tab" data-subj="gk">GK</button>
+        </div>
+      </div>
+      <div id="chapter-grid" class="chapter-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const SUBJECT_META = [
+        { key: 'biology',   label: 'Biology (Botany + Zoology)', short: 'Bio',  quota: 30, bookTotal: 6338, target20: 600, color: '#0f766e' },
+        { key: 'chemistry', label: 'Chemistry (1st & 2nd Paper)', short: 'Chem', quota: 25, bookTotal: 5548, target20: 500, color: '#0284c7' },
+        { key: 'physics',   label: 'Physics (1st & 2nd Paper)',   short: 'Phy',  quota: 20, bookTotal: 5357, target20: 400, color: '#7c3aed' },
+        { key: 'english',   label: 'English',                     short: 'Eng',  quota: 15, bookTotal: 5695, target20: 300, color: '#d97706' },
+        { key: 'gk',        label: 'General Knowledge',           short: 'GK',   quota: 10, bookTotal: 3200, target20: 200, color: '#be123c' },
+      ];
+
+      const JOYKOLY_TOTAL = 5300;
+      const FULL_ARCHIVE_TOTAL = SUBJECT_META.reduce((a, s) => a + s.bookTotal, 0) + JOYKOLY_TOTAL; // 31,438
+
+      let mode = 'full';
+      let chapFilter = 'all';
+      let manifest = null;
+      let progressData = null;
+      let bankData = {};
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      async function loadAllData() {
+        const bust = `?t=${Date.now()}`;
+        const [mResp, pResp, ...subjResps] = await Promise.all([
+          fetch(`./data/manifest.json${bust}`, { cache: 'no-store' }),
+          fetch(`./data/extraction_progress.json${bust}`, { cache: 'no-store' }).catch(() => null),
+          ...SUBJECT_META.map((s) => fetch(`./data/${s.key}.json${bust}`, { cache: 'no-store' })),
+        ]);
+
+        manifest = await mResp.json();
+        progressData = pResp && pResp.ok ? await pResp.json() : null;
+        bankData = {};
+        for (let i = 0; i < SUBJECT_META.length; i += 1) {
+          bankData[SUBJECT_META[i].key] = await subjResps[i].json();
+        }
+        renderAll();
+      }
+
+      function computeChapters() {
+        const list = [];
+        for (const s of SUBJECT_META) {
+          const items = bankData[s.key] || [];
+          const map = new Map();
+          for (const q of items) {
+            const c = (q.chapter || 'General').trim();
+            map.set(c, (map.get(c) || 0) + 1);
+          }
+          for (const [chapter, count] of map.entries()) {
+            list.push({ subject: s.key, short: s.short, color: s.color, chapter, count });
+          }
+        }
+        list.sort((a, b) => b.count - a.count || a.chapter.localeCompare(b.chapter));
+        return list;
+      }
+
+      function renderAll() {
+        const totalKept = SUBJECT_META.reduce((a, s) => a + (bankData[s.key]?.length || 0), 0);
+        const allChapters = computeChapters();
+        const dupes = manifest.duplicatesRemoved ?? progressData?.duplicatesRemoved ?? 0;
+        const pagesProcessed = manifest.pagesProcessed ?? progressData?.pagesProcessed ?? 0;
+        const fullExams = Math.min(...SUBJECT_META.map((s) => Math.floor((bankData[s.key]?.length || 0) / s.quota)));
+
+        document.getElementById('prog-meta-line').textContent =
+          `Version ${manifest.version} · Updated ${new Date(manifest.updatedAt).toLocaleString()} · ${pagesProcessed} PDF pages extracted across 6 books`;
+        document.getElementById('kpi-total').textContent = totalKept.toLocaleString();
+        document.getElementById('kpi-version').textContent = `Bank v${manifest.version}`;
+        document.getElementById('kpi-dupes').textContent = String(dupes);
+        document.getElementById('kpi-chapters').textContent = String(allChapters.length);
+        document.getElementById('kpi-exams').textContent = String(fullExams);
+
+        // Toggle styling
+        document.getElementById('mode-full').classList.toggle('active', mode === 'full');
+        document.getElementById('mode-target').classList.toggle('active', mode === 'target');
+
+        // Overall bar
+        const denom = mode === 'full' ? FULL_ARCHIVE_TOTAL : 2000;
+        const pct = (totalKept / denom) * 100;
+        document.getElementById('overall-title').textContent =
+          mode === 'full'
+            ? 'Overall Coverage Across 6 MCQ PDFs (5 Master Banks + Joykoly)'
+            : '20-Exam Practical Milestone (2,000 Unique MCQs)';
+        document.getElementById('overall-sub').textContent =
+          mode === 'full' ? `${pagesProcessed} high-yield stratified pages processed` : `${fullExams} full unique 100-MCQ exams ready`;
+        document.getElementById('overall-nums').textContent =
+          `${totalKept.toLocaleString()} / ${denom.toLocaleString()} (${pct.toFixed(mode === 'full' ? 2 : 1)}%)`;
+        document.getElementById('overall-fill').style.width = `${Math.min(100, Math.max(2, pct))}%`;
+
+        // Subject bars
+        const barsEl = document.getElementById('subject-bars');
+        barsEl.innerHTML = SUBJECT_META.map((s) => {
+          const items = bankData[s.key] || [];
+          const count = items.length;
+          const sDenom = mode === 'full' ? s.bookTotal : s.target20;
+          const sPct = (count / sDenom) * 100;
+          const chapCount = new Set(items.map((q) => (q.chapter || 'General').trim())).size;
+          const sets = Math.floor(count / s.quota);
+
+          return `
+            <div class="bar-row">
+              <div class="bar-label-row">
+                <div>
+                  <span class="bar-title">${escapeHtml(s.label)}</span>
+                  <span class="bar-meta">${chapCount} chapters · ${sets} exam sets (${s.quota}/exam)</span>
+                </div>
+                <span class="bar-nums">${count.toLocaleString()} / ${sDenom.toLocaleString()} (${sPct.toFixed(1)}%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: ${Math.min(100, Math.max(2, sPct))}%; background: ${s.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        renderChapters(allChapters);
+      }
+
+      function renderChapters(allChapters) {
+        const filtered = chapFilter === 'all'
+          ? allChapters
+          : allChapters.filter((c) => c.subject === chapFilter);
+
+        const maxCount = Math.max(1, ...filtered.map((c) => c.count));
+        const grid = document.getElementById('chapter-grid');
+        grid.innerHTML = filtered.map((c) => {
+          const w = Math.max(6, Math.round((c.count / maxCount) * 100));
+          return `
+            <div class="chapter-item">
+              <div class="chapter-item-top">
+                <span class="chapter-name"><span class="chapter-subj-tag">${escapeHtml(c.short)}</span>${escapeHtml(c.chapter)}</span>
+                <strong>${c.count} MCQs</strong>
+              </div>
+              <div class="chapter-bar-track">
+                <div class="chapter-bar-fill" style="width: ${w}%; background: ${c.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('mode-full').addEventListener('click', () => { mode = 'full'; renderAll(); });
+      document.getElementById('mode-target').addEventListener('click', () => { mode = 'target'; renderAll(); });
+      document.getElementById('btn-refresh-progress').addEventListener('click', loadAllData);
+      document.getElementById('chap-filter-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.rev-tab');
+        if (!btn) return;
+        chapFilter = btn.dataset.subj;
+        document.querySelectorAll('#chap-filter-tabs .rev-tab').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderChapters(computeChapters());
+      });
+
+      document.addEventListener('DOMContentLoaded', loadAllData);
+    })();
+  </script>
+</body>
+</html>
